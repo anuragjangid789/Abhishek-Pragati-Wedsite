@@ -13,7 +13,7 @@ import EventsDayTwoSection from './components/EventsDayTwoSection'
 import WeddingSection from './components/WeddingSection'
 import RegardsSection from './components/RegardsSection'
 import AudioToggle from './components/AudioToggle'
-import bgSong from './assets/Kehne Ko Jashne Bahara Hai Instrumental - Amit Pattnaik.mp3'
+import bgSong from './assets/Ramayana Mangal Rang (Full Song Lyrics)Namit M,Nitesh TRanbir,SaiAR Rahman,Arijit,Shreya,Kumar V - T-Series.mp3'
 
 const DESKTOP_MEDIA_QUERY = '(min-width: 768px)'
 
