@@ -1,7 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { AnimatePresence } from 'framer-motion'
 import IphoneMockup from './components/IphoneMockup'
 import SmoothScroll from './components/SmoothScroll'
 import BaseCanvas from './components/BaseCanvas'
+import OpeningScreen from './components/OpeningScreen'
+import FlowerShower from './components/FlowerShower'
 import HomeSection from './components/HomeSection'
 import SaveTheDateSection from './components/SaveTheDateSection'
 import CoupleSection from './components/CoupleSection'
@@ -13,22 +16,46 @@ import EventsDayTwoSection from './components/EventsDayTwoSection'
 import WeddingSection from './components/WeddingSection'
 import RegardsSection from './components/RegardsSection'
 import AudioToggle from './components/AudioToggle'
-import bgSong from './assets/Ramayana Mangal Rang (Full Song Lyrics)Namit M,Nitesh TRanbir,SaiAR Rahman,Arijit,Shreya,Kumar V - T-Series.mp3'
+import bgSong from './assets/WhatsApp Audio 2026-12-28 at 11.36.16 AM.mpeg'
 
 const DESKTOP_MEDIA_QUERY = '(min-width: 768px)'
+
+function FramedPage({ children }) {
+  return (
+    <div className="bg-[#faf2e1] px-[3.5%] py-[2.5%]">
+      <div className="overflow-hidden rounded-[18px] shadow-[0_6px_22px_rgba(120,90,45,0.12)]">
+        {children}
+      </div>
+    </div>
+  )
+}
 
 function InviteSections() {
   return (
     <>
       <HomeSection />
       <SaveTheDateSection />
-      <CoupleSection />
-      <EventsDayOneSection />
-      <EngagementSection />
-      <SangeetSection />
-      <HaldiSection />
-      <EventsDayTwoSection />
-      <WeddingSection />
+      <FramedPage>
+        <CoupleSection />
+      </FramedPage>
+      <FramedPage>
+        <EventsDayOneSection />
+      </FramedPage>
+      <FramedPage>
+        <EngagementSection />
+      </FramedPage>
+      <FramedPage>
+        <SangeetSection />
+      </FramedPage>
+      <FramedPage>
+        <HaldiSection />
+      </FramedPage>
+      <FramedPage>
+        <EventsDayTwoSection />
+      </FramedPage>
+      <FramedPage>
+        <WeddingSection />
+      </FramedPage>
       <RegardsSection />
     </>
   )
@@ -40,6 +67,7 @@ export default function App() {
       ? window.matchMedia(DESKTOP_MEDIA_QUERY).matches
       : false
   )
+  const [hasEntered, setHasEntered] = useState(false)
   const [isPlaying, setIsPlaying] = useState(false)
   const userPausedRef = useRef(false)
   const audioRef = useRef(null)
@@ -102,6 +130,17 @@ export default function App() {
     }
   }, [])
 
+  const handleEnter = useCallback(() => {
+    setHasEntered(true)
+    const audio = audioRef.current
+    if (audio && audio.paused && !userPausedRef.current) {
+      audio
+        .play()
+        .then(() => setIsPlaying(true))
+        .catch(() => setIsPlaying(false))
+    }
+  }, [])
+
   const toggleAudio = useCallback(() => {
     const audio = audioRef.current
     if (!audio) return
@@ -138,11 +177,19 @@ export default function App() {
           <IphoneMockup
             ref={mockupScrollRef}
             overlay={
-              <AudioToggle
-                isPlaying={isPlaying}
-                onToggle={toggleAudio}
-                className="absolute top-[14px] right-[14px] z-[998]"
-              />
+              <>
+                {hasEntered && <FlowerShower isDesktop />}
+                <AudioToggle
+                  isPlaying={isPlaying}
+                  onToggle={toggleAudio}
+                  className="absolute top-[14px] right-[14px] z-[998]"
+                />
+                <AnimatePresence>
+                  {!hasEntered && (
+                    <OpeningScreen isDesktop onEnter={handleEnter} />
+                  )}
+                </AnimatePresence>
+              </>
             }
           >
             <SmoothScroll wrapperRef={mockupScrollRef}>
@@ -155,11 +202,15 @@ export default function App() {
       ) : (
         // Mobile View (< 768px): 100% clean native fullscreen with global Lenis scroll (no mockup)
         <>
+          {hasEntered && <FlowerShower />}
           <AudioToggle
             isPlaying={isPlaying}
             onToggle={toggleAudio}
-            className="fixed top-[max(14px,env(safe-area-inset-top))] right-[14px] z-50"
+            className="fixed top-[max(14px,env(safe-area-inset-top))] right-[14px] z-[60]"
           />
+          <AnimatePresence>
+            {!hasEntered && <OpeningScreen onEnter={handleEnter} />}
+          </AnimatePresence>
           <SmoothScroll>
             <BaseCanvas>
               <InviteSections />

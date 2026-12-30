@@ -6,7 +6,7 @@
 export default function BaseCanvas({ children, className = '' }) {
   return (
     <main
-      className={`relative w-full min-h-dvh md:h-full overflow-x-clip ${className}`.trim()}
+      className={`relative w-full min-h-dvh md:h-full overflow-x-clip bg-[#faf2e1] ${className}`.trim()}
     >
       {children}
     </main>

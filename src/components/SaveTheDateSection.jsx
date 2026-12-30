@@ -5,21 +5,6 @@ import Reveal from './Reveal'
 // Target wedding date: 28th January 2027 (IST)
 const WEDDING_TARGET_MS = new Date('2027-01-28T00:00:00+05:30').getTime()
 
-const PETALS = [
-  { id: 1, left: '6%', size: '3.2cqw', delay: 0, duration: 7.5, sway: 14, rotate: 240, color: '#f472b6', type: 'petal' },
-  { id: 2, left: '16%', size: '3.8cqw', delay: 1.4, duration: 8.8, sway: -16, rotate: -190, color: '#fbcfe8', type: 'flower' },
-  { id: 3, left: '26%', size: '2.8cqw', delay: 0.7, duration: 6.9, sway: 12, rotate: 300, color: '#fb7185', type: 'petal' },
-  { id: 4, left: '38%', size: '3.4cqw', delay: 2.3, duration: 8.2, sway: -14, rotate: 210, color: '#f59e0b', type: 'petal' },
-  { id: 5, left: '50%', size: '3.6cqw', delay: 0.4, duration: 9.1, sway: 18, rotate: -260, color: '#f472b6', type: 'flower' },
-  { id: 6, left: '62%', size: '2.9cqw', delay: 1.9, duration: 7.3, sway: -12, rotate: 280, color: '#fda4af', type: 'petal' },
-  { id: 7, left: '72%', size: '3.5cqw', delay: 3.1, duration: 8.5, sway: 15, rotate: -220, color: '#fbbf24', type: 'flower' },
-  { id: 8, left: '82%', size: '3cqw', delay: 1.1, duration: 7.8, sway: -18, rotate: 250, color: '#f472b6', type: 'petal' },
-  { id: 9, left: '91%', size: '3.4cqw', delay: 2.7, duration: 8.4, sway: 10, rotate: -240, color: '#fb7185', type: 'flower' },
-  { id: 10, left: '11%', size: '2.6cqw', delay: 4.0, duration: 7.6, sway: -15, rotate: 190, color: '#fbbf24', type: 'petal' },
-  { id: 11, left: '44%', size: '3.1cqw', delay: 3.6, duration: 8.0, sway: 14, rotate: -210, color: '#fbcfe8', type: 'petal' },
-  { id: 12, left: '68%', size: '3.3cqw', delay: 4.8, duration: 8.9, sway: -13, rotate: 260, color: '#f472b6', type: 'petal' },
-]
-
 const CONFETTI_COLORS = [
   '#ef4444', // ruby red
   '#ec4899', // hot pink
@@ -30,32 +15,6 @@ const CONFETTI_COLORS = [
   '#a855f7', // royal violet
   '#fb7185', // coral rose
 ]
-
-function PetalGraphic({ type, color }) {
-  if (type === 'flower') {
-    return (
-      <svg viewBox="0 0 24 24" className="h-full w-full drop-shadow-sm">
-        <g fill={color} opacity="0.88">
-          <ellipse cx="12" cy="5.5" rx="3.2" ry="4.8" />
-          <ellipse cx="12" cy="18.5" rx="3.2" ry="4.8" />
-          <ellipse cx="5.5" cy="12" rx="4.8" ry="3.2" />
-          <ellipse cx="18.5" cy="12" rx="4.8" ry="3.2" />
-        </g>
-        <circle cx="12" cy="12" r="2.4" fill="#fde68a" />
-      </svg>
-    )
-  }
-
-  return (
-    <svg viewBox="0 0 20 28" className="h-full w-full drop-shadow-sm">
-      <path
-        d="M10 1 C15 6, 18 14, 10 26 C2 14, 5 6, 10 1 Z"
-        fill={color}
-        opacity="0.85"
-      />
-    </svg>
-  )
-}
 
 function getTimeRemaining() {
   const diff = Math.max(0, WEDDING_TARGET_MS - Date.now())
@@ -400,46 +359,6 @@ export default function SaveTheDateSection() {
         className="pointer-events-none absolute -top-[5cqw] left-0 right-0 h-[5.2cqw] bg-gradient-to-b from-transparent to-[#faf2e1]"
       />
 
-      {/* Minimal Feathered Blend Over Bottom Seam (SaveTheDate -> Artboard 2) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-[5cqw] left-0 right-0 h-[5.2cqw] bg-gradient-to-b from-[#faf2e1] to-transparent"
-      />
-
-      {/* Falling Petals & Flower Shower */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 overflow-hidden"
-      >
-        {PETALS.map((p) => (
-          <motion.div
-            key={p.id}
-            initial={{ y: '-12%', x: 0, rotate: 0, opacity: 0 }}
-            animate={{
-              y: ['0%', '112%'],
-              x: [0, p.sway, -p.sway * 0.6, p.sway * 0.4],
-              rotate: [0, p.rotate],
-              opacity: [0, 0.9, 0.9, 0],
-            }}
-            transition={{
-              duration: p.duration,
-              delay: p.delay,
-              repeat: Infinity,
-              ease: 'linear',
-            }}
-            style={{
-              position: 'absolute',
-              top: '-6%',
-              left: p.left,
-              width: p.size,
-              height: p.size,
-            }}
-          >
-            <PetalGraphic type={p.type} color={p.color} />
-          </motion.div>
-        ))}
-      </div>
-
       <div className="relative z-10 mx-auto flex w-full flex-col items-center py-[11cqw] px-[6cqw] text-center">
         {/* Top Small Floral Divider Ornament */}
         <Reveal direction="down" delay={0.08}>
@@ -516,14 +435,25 @@ export default function SaveTheDateSection() {
           </motion.div>
         </Reveal>
 
-        {/* Live Countdown Boxes */}
+        {/* Live Countdown Boxes — revealed smoothly once the scratch card is scratched */}
         <div className="mt-[8cqw] grid w-[88%] grid-cols-4 gap-[2.8cqw]">
           {countdownItems.map((item, idx) => (
-            <Reveal
+            <motion.div
               key={item.label}
-              direction={idx < 2 ? 'left' : 'right'}
-              delay={0.28 + idx * 0.08}
-              className="flex flex-col items-center"
+              initial={{ opacity: 0, y: 18, scale: 0.92 }}
+              animate={
+                isRevealed
+                  ? { opacity: 1, y: 0, scale: 1 }
+                  : { opacity: 0, y: 18, scale: 0.92 }
+              }
+              transition={{
+                duration: 0.75,
+                delay: isRevealed ? 0.22 + idx * 0.1 : 0,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className={`flex flex-col items-center ${
+                isRevealed ? '' : 'pointer-events-none'
+              }`}
             >
               <div className="flex aspect-square w-full items-center justify-center rounded-[3.5cqw] border border-[#d9bf82] bg-[#fcf7ec] shadow-[0_4px_14px_rgba(160,125,60,0.08)]">
                 <span
@@ -547,7 +477,7 @@ export default function SaveTheDateSection() {
               >
                 {item.label}
               </span>
-            </Reveal>
+            </motion.div>
           ))}
         </div>
       </div>

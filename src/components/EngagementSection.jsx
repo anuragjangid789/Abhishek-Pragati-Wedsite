@@ -100,40 +100,6 @@ export default function EngagementSection() {
             />
           </Reveal>
         </div>
-
-        {/* Location Button */}
-        <Reveal
-          direction="up"
-          delay={0.5}
-          className="pointer-events-auto absolute bottom-[6%] flex justify-center"
-        >
-          <a
-            href="https://maps.app.goo.gl/p5S337JsvEFZrpXf6?g_st=iw"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-[1.8cqw] rounded-full border border-[#d9b872] bg-[#fdf4f7]/85 px-[4.6cqw] py-[1.8cqw] text-[#8d1c52] shadow-[0_6px_20px_rgba(180,130,90,0.22)] ring-1 ring-white/60 backdrop-blur-md transition-transform duration-200 hover:scale-105 active:scale-95"
-            style={{
-              fontFamily: "'Lora', serif",
-              fontSize: '2.85cqw',
-              fontWeight: 600,
-              letterSpacing: '0.07em',
-            }}
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="h-[3.3cqw] w-[3.3cqw] text-[#9c1458]"
-            >
-              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-              <circle cx="12" cy="10" r="3" />
-            </svg>
-            <span>VIEW LOCATION</span>
-          </a>
-        </Reveal>
       </div>
     </section>
   )
