@@ -104,7 +104,7 @@ export default function CoupleSection() {
               fontWeight: 400,
             }}
           >
-            Pragati
+            Komal
           </h2>
         </Reveal>
 

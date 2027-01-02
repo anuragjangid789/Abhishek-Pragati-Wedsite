@@ -1,6 +1,6 @@
 import artboard1 from '../assets/Artboard 1.webp'
 import ganeshaLogo from '../assets/ganesha logo.png'
-import apLogo from '../assets/ap logo.png'
+import apLogo from '../assets/ap logo.webp'
 import dividerImg from '../assets/divider.webp'
 import Reveal from './Reveal'
 
@@ -67,7 +67,7 @@ export default function HomeSection() {
         >
           <img
             src={apLogo}
-            alt="Abhishek & Pragati Crest"
+            alt="Abhishek & Komal Crest"
             className="w-full h-auto object-contain select-none"
             draggable={false}
           />
